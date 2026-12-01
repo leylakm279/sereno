@@ -132,6 +132,9 @@ textarea{min-height:84px;resize:vertical}
       <div class="card"><ol class="steps"><li><b>Reservas una visita.</b> Conocemos a tu mamá o papá en su casa.</li><li><b>Eliges un plan.</b> Mensual, sin contratos largos.</li><li><b>Te mantenemos al tanto.</b> Reportes con fotos y un chat directo.</li></ol></div>
       <h3>Planes</h3>
       <div id="promoplans"></div>
+      <h3>Servicios sueltos</h3>
+      <p class="sub" style="margin-top:-4px">Sin plan mensual, pagas solo lo que necesitas.</p>
+      <div id="promoextras"></div>
       <div class="card"><div class="t">Adaptamos la casa</div><div class="m">Con formación en arquitectura: barras de apoyo, mejor luz, rampas y menos riesgo de caídas.</div></div>
       <p class="demo">Precios en pesos chilenos.</p>
     </section>
@@ -317,7 +320,7 @@ const drawP=()=>{document.getElementById('plans').innerHTML=plans.map((p,i)=>`<d
 document.getElementById('plans').onclick=e=>{const b=e.target.closest('[data-p]');if(b){mine=+b.dataset.p;drawP();toast('Listo, tu plan cambia el próximo mes.')}};
 drawP();
 const extras=[['Acompañamiento a una cita','Hasta 3 horas, con resumen a la familia','$20.000','doc'],['Adaptar la casa','Visita de evaluación y propuesta','desde $60.000','barra'],['Mudanza','A un departamento más pequeño o a una residencia','a cotizar','casa']];
-document.getElementById('extras').innerHTML=extras.map(([n,d,p,k])=>`<div class="card row"><div class="ic r">${svg(k)}</div><div><div class="t">${n}</div><div class="m">${d}</div></div><span class="pill" style="color:var(--ink);padding:0">${p}</span></div>`).join('');
+document.getElementById('extras').innerHTML=extras.map(([n,d,p,k])=>`<div class="card row"><div class="ic r">${svg(k)}</div><div><div class="t">${n}</div><div class="m">${d}</div><div class="t" style="color:var(--red);margin-top:4px">${p}</div></div></div>`).join('');
 
 /* Mensajes */
 const msgs=[
@@ -340,6 +343,7 @@ document.getElementById('promosvc').innerHTML=svcs.map(([n,d,k,c])=>`<div class=
  +`<div class="card row"><div class="ic g">${svg('rep')}</div><div><div class="t">Reporte a la familia</div><div class="m">Fotos y novedades cada semana o cada mes</div></div></div>`;
 document.getElementById('promoplans').innerHTML=plans.map(p=>`<div class="plan"><div class="t" style="font-size:19px">Plan ${p.n}</div><div><span class="p">${p.p}</span> <span class="m">al mes</span></div><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
 
+document.getElementById('promoextras').innerHTML=document.getElementById('extras').innerHTML;
 /* Reserva */
 const DN=['dom','lun','mar','mié','jue','vie','sáb'],MN=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const days=[];{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+1);while(days.length<6){if(d.getDay()!==0)days.push(new Date(d));d.setDate(d.getDate()+1)}}
